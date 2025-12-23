@@ -1,0 +1,44 @@
+<!--pages/font-demo/font-demo.wxml-->
+<view class="page-container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <text class="page-title">字体展示</text>
+  </view>
+
+  <!-- 字体介绍 -->
+  <view class="intro-section">
+    <text class="intro-title">Google Fonts 经典组合</text>
+    <text class="intro-desc">Lora (衬线体) + Poppins (无衬线体)</text>
+  </view>
+
+  <!-- 字体示例 -->
+  <scroll-view class="examples-container" scroll-y>
+    <view wx:for="{{examples}}" wx:key="type" class="example-item">
+      <view class="example-header">
+        <text class="font-name">{{item.font}}</text>
+        <text class="font-type">{{item.type}}</text>
+      </view>
+      
+      <view class="example-text {{item.type}}-style">
+        <text class="demo-text">{{item.text}}</text>
+      </view>
+      
+      <text class="example-desc">{{item.description}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 字体特点说明 -->
+  <view class="features-section">
+    <view class="feature-item">
+      <text class="feature-title">Lora 衬线体</text>
+      <text class="feature-desc">优雅的书卷气，适合正文、翻译、标题</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-title">Poppins 无衬线体</text>
+      <text class="feature-desc">现代几何形，适合UI、按钮、数据</text>
+    </view>
+  </view>
+</view>

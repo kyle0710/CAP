@@ -1,0 +1,79 @@
+/* pages/stats/stats.wxss */
+.container {
+  padding: 20rpx;
+  /* 使用全局点阵图背景 */
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stats-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.stat-item {
+  flex: 1;
+  min-width: 160rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4A90E2;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.recent-stats {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.stats-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.stats-item:last-child {
+  border-bottom: none;
+}
+
+.stats-date {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.stats-words {
+  font-size: 28rpx;
+  color: #4A90E2;
+}

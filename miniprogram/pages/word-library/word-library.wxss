@@ -1,0 +1,86 @@
+/* pages/word-library/word-library.wxss */
+.container {
+  padding: 20rpx;
+  /* 使用全局点阵图背景 */
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.description {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.search-bar {
+  background-color: white;
+  border-radius: 50rpx;
+  padding: 20rpx 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.search-input {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.words-list {
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.word-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.word-item:last-child {
+  border-bottom: none;
+}
+
+.word-content {
+  flex: 1;
+}
+
+.word-text {
+  display: block;
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.word-translation {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.word-category {
+  padding: 10rpx 20rpx;
+  background-color: #f0f8ff;
+  border-radius: 20rpx;
+}
+
+.category-text {
+  font-size: 24rpx;
+  color: #4A90E2;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}

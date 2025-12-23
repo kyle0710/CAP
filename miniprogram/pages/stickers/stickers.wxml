@@ -1,0 +1,152 @@
+<!--pages/stickers/stickers.wxml-->
+<view class="page-container">
+  <!-- 头部导航 -->
+  <view class="nav-header">
+    <view class="nav-title">
+      <text class="title-text">我的贴纸集</text>
+    </view>
+    <view class="nav-actions">
+      <!-- 视图切换按钮 -->
+      <view class="view-toggle-btn" bindtap="switchViewMode">
+        <text class="toggle-icon">{{viewMode === 'date' ? '🏷️' : '📅'}}</text>
+      </view>
+      <!-- 编辑分类按钮 -->
+      <view class="action-btn" bindtap="openCategoryManager">
+        <text class="action-icon">⚙️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类过滤器 (仅在分类模式下显示) -->
+  <view class="category-filter {{viewMode === 'category' ? 'filter-show' : 'filter-hide'}}">
+    <scroll-view class="category-scroll" scroll-x>
+      <view class="category-pills">
+        <view 
+          class="category-pill {{selectedCategory === '' ? 'pill-active' : ''}}"
+          bindtap="selectCategory"
+          data-category=""
+        >
+          <text class="pill-text">全部</text>
+        </view>
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="*this"
+          class="category-pill {{selectedCategory === item ? 'pill-active' : ''}}"
+          bindtap="selectCategory"
+          data-category="{{item}}"
+        >
+          <text class="pill-text">{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 贴纸收集册 -->
+  <scroll-view class="stickers-collection" scroll-y refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{isRefreshing}}" style="width: 750rpx; display: block; box-sizing: border-box">
+    <view class="collection-container">
+      <view wx:for="{{groupedStickers}}" wx:key="date" class="group-section slide-in-from-top">
+        <!-- 分组标题 -->
+        <view class="group-header">
+          <text class="group-title">{{viewMode === 'date' ? item.date : item.category}}</text>
+          <text class="group-count">{{item.items.length}} 张贴纸</text>
+        </view>
+        
+        <!-- 贴纸网格 (拟物化随机布局) -->
+        <view class="stickers-grid">
+          <view 
+            wx:for="{{item.items}}" 
+            wx:key="id"
+            wx:for-item="sticker"
+            wx:for-index="idx"
+            class="sticker-wrapper {{idx % 2 === 0 ? 'rotate-clockwise' : 'rotate-counter'}} {{idx % 3 === 0 ? 'offset-up' : ''}} {{idx % 3 === 1 ? 'offset-down' : ''}} {{idx % 3 === 2 ? 'offset-normal' : ''}}"
+            bindtap="viewStickerDetail"
+            data-sticker="{{sticker}}"
+            bindlongpress="showStickerOptions"
+            data-id="{{sticker.id}}"
+            data-index="{{idx}}"
+          >
+            <!-- 删除按钮 (悬停显示) -->
+            <view class="delete-btn" catchtap="confirmDeleteSticker" data-sticker="{{sticker}}">
+              <text class="delete-icon">✕</text>
+            </view>
+            
+            <!-- 贴纸卡片 (Die-cut Border 效果) -->
+            <view class="sticker-card die-cut-border">
+              <!-- 贴纸图片 -->
+              <view class="sticker-image-container">
+                <image 
+                  class="sticker-image" 
+                  src="{{sticker.imageUrl}}" 
+                  mode="aspectFill"
+                  lazy-load="{{true}}"
+                  bindload="onImageLoad"
+                  binderror="onImageError"
+                />
+                
+                <!-- 收藏标记 -->
+                <view wx:if="{{sticker.isFavorite}}" class="favorite-badge">
+                  <text class="favorite-icon">❤️</text>
+                </view>
+                
+                <!-- 掌握度指示器 -->
+                <view class="mastery-indicator">
+                  <view class="mastery-bar">
+                    <view class="mastery-fill" style="width: {{sticker.mastery}}%"></view>
+                  </view>
+                </view>
+              </view>
+              
+              <!-- 单词标签 -->
+              <view class="word-label">
+                <text class="word-text">{{sticker.word}}</text>
+                <text class="translation-text">{{sticker.translation}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{groupedStickers.length === 0}}" class="empty-state">
+      <text class="empty-icon">📚</text>
+      <text class="empty-text">{{selectedCategory ? '该分类下暂无贴纸' : '还没有任何贴纸'}}</text>
+      <text class="empty-desc">{{selectedCategory ? '试试其他分类或去拍照添加新贴纸' : '去拍照识别你的第一个物品吧'}}</text>
+      <button class="empty-action-btn" bindtap="goToCamera">
+        <text class="btn-text">开始拍照</text>
+      </button>
+    </view>
+  </scroll-view>
+
+  <!-- 贴纸操作菜单 (Glass-morphism) -->
+  <view class="action-sheet {{showActionSheet ? 'sheet-show' : 'sheet-hide'}}" bindtap="closeActionSheet">
+    <view class="sheet-backdrop"></view>
+    <view class="sheet-content glass-morphism slide-in-from-bottom" catchtap="stopPropagation">
+      <view class="sheet-header">
+        <text class="sheet-title">贴纸操作</text>
+        <view class="sheet-handle"></view>
+      </view>
+      <view class="sheet-actions">
+        <view class="sheet-action" bindtap="toggleFavorite">
+          <text class="action-icon">{{selectedSticker.isFavorite ? '💔' : '❤️'}}</text>
+          <text class="action-text">{{selectedSticker.isFavorite ? '取消收藏' : '添加收藏'}}</text>
+        </view>
+        <view class="sheet-action" bindtap="editSticker">
+          <text class="action-icon">✏️</text>
+          <text class="action-text">编辑贴纸</text>
+        </view>
+        <view class="sheet-action" bindtap="shareSticker">
+          <text class="action-icon">📤</text>
+          <text class="action-text">分享贴纸</text>
+        </view>
+        <view class="sheet-action danger" bindtap="deleteSticker">
+          <text class="action-icon">🗑️</text>
+          <text class="action-text">删除贴纸</text>
+        </view>
+      </view>
+      <view class="sheet-cancel" bindtap="closeActionSheet">
+        <text class="cancel-text">取消</text>
+      </view>
+    </view>
+  </view>
+</view>

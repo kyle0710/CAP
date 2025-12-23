@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/camera/camera",
+    "pages/stickers/stickers",
+    "pages/profile/profile",
+    "pages/result/result",
+    "pages/library/library",
+    "pages/settings/settings",
+    "pages/stats/stats",
+    "pages/adjust/adjust",
+    "pages/sticker-detail/sticker-detail",
+    "pages/category-management/category-management",
+    "pages/assets/assets",
+    "pages/review-session/review-session",
+    "pages/word-library/word-library",
+    "pages/font-demo/font-demo"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fdfbf7",
+    "navigationBarTitleText": "LensVocab",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fdfbf7",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/stickers/stickers",
+        "text": "贴纸集"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于拍照识别物品"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "用于保存识别结果"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

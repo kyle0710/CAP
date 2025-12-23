@@ -1,0 +1,143 @@
+<!--pages/profile/profile.wxml-->
+<view class="page-container" style="background-color: {{bgColor}};">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-avatar-section">
+      <view class="avatar-container">
+        <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <view class="avatar-edit" bindtap="editAvatar">
+          <text class="edit-icon">📷</text>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickName || '用户'}}</text>
+        <text class="user-level">Lv.{{userLevel}} 学习者</text>
+      </view>
+    </view>
+    
+    <!-- 统计数据 -->
+    <view class="stats-grid">
+      <view class="stat-item" bindtap="navigateToAssets">
+        <text class="stat-number">{{userPoints}}</text>
+        <text class="stat-label">积分</text>
+        <text class="stat-icon">🪙</text>
+      </view>
+      <view class="stat-item" bindtap="navigateToLibrary">
+        <text class="stat-number">{{totalStickers}}</text>
+        <text class="stat-label">贴纸</text>
+        <text class="stat-icon">📚</text>
+      </view>
+      <view class="stat-item" bindtap="navigateToStats">
+        <text class="stat-number">{{masteredStickers}}</text>
+        <text class="stat-label">掌握</text>
+        <text class="stat-icon">⭐</text>
+      </view>
+    </view>
+    
+    <!-- 每日任务 -->
+    <view class="daily-task">
+      <view class="task-header">
+        <text class="task-title">每日任务</text>
+        <text class="task-status {{dailyTaskCompleted ? 'completed' : 'pending'}}">
+          {{dailyTaskCompleted ? '已完成' : '进行中'}}
+        </text>
+      </view>
+      <view class="task-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{dailyTaskCompleted ? 100 : 0}}%;"></view>
+        </view>
+        <text class="progress-text">识别一个新物品 {{dailyTaskCompleted ? '✓' : ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <!-- 学习相关 -->
+    <view class="menu-group">
+      <text class="group-title">学习</text>
+      <view class="menu-items">
+        <view class="menu-item" bindtap="navigateToLibrary">
+          <view class="item-icon">📖</view>
+          <text class="item-title">单词库</text>
+          <text class="item-desc">复习已学单词</text>
+          <text class="item-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="navigateToWordLibrary">
+          <view class="item-icon">📝</view>
+          <text class="item-title">学习记录</text>
+          <text class="item-desc">查看学习历史</text>
+          <text class="item-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="navigateToStats">
+          <view class="item-icon">📊</view>
+          <text class="item-title">学习统计</text>
+          <text class="item-desc">分析学习数据</text>
+          <text class="item-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个性化 -->
+    <view class="menu-group">
+      <text class="group-title">个性化</text>
+      <view class="menu-items">
+        <view class="menu-item" bindtap="navigateToEditProfile">
+          <view class="item-icon">👤</view>
+          <text class="item-title">编辑资料</text>
+          <text class="item-desc">修改个人信息</text>
+          <text class="item-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="navigateToBgSettings">
+          <view class="item-icon">🎨</view>
+          <text class="item-title">主题设置</text>
+          <text class="item-desc">自定义界面颜色</text>
+          <text class="item-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="navigateToSettings">
+          <view class="item-icon">⚙️</view>
+          <text class="item-title">应用设置</text>
+          <text class="item-desc">通知、语言等</text>
+          <text class="item-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高级功能 -->
+    <view class="menu-group">
+      <text class="group-title">高级功能</text>
+      <view class="menu-items">
+        <view class="menu-item" bindtap="navigateToPro">
+          <view class="item-icon pro-icon">💎</view>
+          <text class="item-title">升级专业版</text>
+          <text class="item-desc">解锁更多功能</text>
+          <text class="item-arrow">›</text>
+        </view>
+        <view class="menu-item" bindtap="navigateToHelp">
+          <view class="item-icon">❓</view>
+          <text class="item-title">帮助反馈</text>
+          <text class="item-desc">使用帮助和意见反馈</text>
+          <text class="item-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <button class="action-btn secondary" bindtap="shareApp">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">分享应用</text>
+    </button>
+    <button class="action-btn danger" bindtap="logout">
+      <text class="btn-icon">🚪</text>
+      <text class="btn-text">退出登录</text>
+    </button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text class="version-text">LensVocab v1.0.0</text>
+    <text class="copyright-text">© 2024 LensVocab Team</text>
+  </view>
+</view>

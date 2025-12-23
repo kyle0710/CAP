@@ -1,0 +1,102 @@
+/* pages/review-session/review-session.wxss */
+.container {
+  padding: 20rpx;
+  /* 使用全局点阵图背景 */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-bar {
+  height: 8rpx;
+  background-color: #f0f0f0;
+  border-radius: 4rpx;
+  margin-bottom: 40rpx;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: #4A90E2;
+  transition: width 0.3s ease;
+}
+
+.word-card {
+  flex: 1;
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.word-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.word-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.answer-section {
+  margin-top: 40rpx;
+  padding-top: 40rpx;
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.translation {
+  font-size: 36rpx;
+  color: #4A90E2;
+}
+
+.actions {
+  margin-bottom: 20rpx;
+}
+
+.show-answer-btn {
+  width: 100%;
+  height: 80rpx;
+  background-color: #4A90E2;
+  color: white;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+}
+
+.answer-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.wrong-btn, .correct-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+}
+
+.wrong-btn {
+  background-color: #ff5252;
+  color: white;
+}
+
+.correct-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.score-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 28rpx;
+  color: #666;
+}

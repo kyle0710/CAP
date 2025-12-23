@@ -1,0 +1,61 @@
+/* pages/library/library.wxss */
+.container {
+  padding: 20rpx;
+  /* 使用全局点阵图背景 */
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.library-list {
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.library-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.library-item:last-child {
+  border-bottom: none;
+}
+
+.library-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.library-name {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.library-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.library-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}

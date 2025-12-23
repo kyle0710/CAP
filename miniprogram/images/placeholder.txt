@@ -1,0 +1,11 @@
+# 图片资源目录
+
+这个目录用于存放小程序的图片资源：
+
+- folder-icon.png - 文件夹图标
+- edit-icon.png - 编辑图标
+- coffee.jpg - 咖啡图片
+- notebook.jpg - 笔记本图片
+- bread.jpg - 面包图片
+
+请将相应的图片文件放置在此目录中。

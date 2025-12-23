@@ -1,0 +1,25 @@
+<!--pages/assets/assets.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">资源管理</text>
+  </view>
+  
+  <view class="assets-list">
+    <view class="asset-item" wx:for="{{assets}}" wx:key="id" bindtap="onAssetTap" data-id="{{item.id}}">
+      <view class="asset-icon">
+        <text class="icon-text">{{item.type === 'icons' ? '🎨' : item.type === 'stickers' ? '🏷️' : '🔊'}}</text>
+      </view>
+      
+      <view class="asset-info">
+        <text class="asset-name">{{item.name}}</text>
+        <text class="asset-size">{{item.size}}</text>
+      </view>
+      
+      <view class="asset-status">
+        <text class="status-text {{item.downloaded ? 'downloaded' : 'not-downloaded'}}">
+          {{item.downloaded ? '已下载' : '下载'}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

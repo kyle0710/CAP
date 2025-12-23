@@ -1,0 +1,589 @@
+/* pages/category-management/category-management.wxss */
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 48rpx;
+}
+
+/* 装饰性点阵背景 */
+.dot-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(#4a90e2 2rpx, transparent 2rpx);
+  background-size: 48rpx 48rpx;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 导航区域 */
+.nav-section {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 8rpx;
+  padding-top: 6rpx;
+}
+
+.nav-header {
+  display: flex;
+  align-items: flex-start;
+  background: transparent;
+}
+
+.nav-title-group {
+  flex: 1;
+}
+
+.main-title {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1a2b3c;
+  line-height: 1.2;
+  margin-bottom: 8rpx;
+  letter-spacing: -1rpx;
+}
+
+.sub-title {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 20rpx;
+  color: #999;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4rpx;
+}
+
+/* 分类列表滚动容器 */
+.categories-scroll {
+  height: calc(100vh - 280rpx);
+  position: relative;
+  z-index: 10;
+}
+
+.categories-content {
+  padding-bottom: 160rpx;
+}
+
+/* 区块标题 */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+  padding: 0 16rpx;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22rpx;
+  font-weight: 900;
+  color: #ccc;
+  text-transform: uppercase;
+  letter-spacing: 4rpx;
+}
+
+.section-divider {
+  width: 64rpx;
+  height: 2rpx;
+  background: #e5e5e7;
+}
+
+/* 分类列表 */
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  margin-bottom: 64rpx;
+}
+
+/* 分类卡片 */
+.category-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(40rpx);
+  padding: 32rpx;
+  border-radius: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 8rpx solid white;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  animation: slideInFromBottom 0.4s ease-out forwards;
+  opacity: 0;
+  transform: translateY(40rpx);
+}
+
+@keyframes slideInFromBottom {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.category-card:hover {
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+}
+
+.category-card.editing-mode {
+  border-color: rgba(74, 144, 226, 0.3);
+  box-shadow: 0 0 0 8rpx rgba(74, 144, 226, 0.1), 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 分类图标容器 */
+.category-icon-container {
+  margin-right: 32rpx;
+  flex-shrink: 0;
+}
+
+.category-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 32rpx;
+  background: rgba(74, 144, 226, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(74, 144, 226, 0.05);
+  box-shadow: inset 0 2rpx 8rpx rgba(74, 144, 226, 0.05);
+}
+
+.icon-symbol {
+  font-size: 32rpx;
+  color: #4A90E2;
+}
+
+/* 分类信息区域 */
+.category-info-section {
+  flex: 1;
+  margin-right: 32rpx;
+  min-width: 0;
+}
+
+/* 编辑容器 */
+.edit-container {
+  position: relative;
+  width: 100%;
+}
+
+.edit-input-field {
+  width: 100%;
+  background: white;
+  border: 4rpx solid rgba(74, 144, 226, 0.3);
+  border-radius: 24rpx;
+  padding: 24rpx 32rpx;
+  font-family: 'Poppins', sans-serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.edit-input-field:focus {
+  box-shadow: 0 0 0 8rpx rgba(74, 144, 226, 0.1);
+}
+
+.input-hint {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hint-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20rpx;
+  font-weight: 900;
+  color: #4A90E2;
+  text-transform: uppercase;
+}
+
+/* 显示容器 */
+.display-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-name-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: -1rpx;
+  line-height: 1.2;
+  margin-bottom: 8rpx;
+}
+
+.category-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.sticker-count {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18rpx;
+  font-weight: 700;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+
+.meta-dot {
+  width: 2rpx;
+  height: 2rpx;
+  border-radius: 50%;
+  background: #e5e5e7;
+}
+
+.create-time {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 18rpx;
+  color: #ccc;
+  font-style: italic;
+}
+
+/* 操作按钮组 */
+.action-buttons {
+  display: flex;
+  gap: 16rpx;
+  flex-shrink: 0;
+}
+
+.save-button {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  background: #52c41a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 48rpx rgba(82, 196, 26, 0.3);
+  transition: all 0.3s ease;
+}
+
+.save-button:active {
+  transform: scale(0.9);
+}
+
+.save-icon {
+  font-size: 28rpx;
+  color: white;
+  font-weight: bold;
+}
+
+.normal-buttons {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 2rpx solid #f0f0f0;
+}
+
+.edit-action {
+  background: #f8f9fa;
+  color: #999;
+}
+
+.edit-action:hover {
+  background: white;
+  color: #4A90E2;
+}
+
+.delete-action {
+  background: #f8f9fa;
+  color: #999;
+}
+
+.delete-action:hover {
+  background: #fff2f0;
+  color: #f5222d;
+}
+
+.action-btn:active {
+  transform: scale(0.9);
+}
+
+.action-icon {
+  font-size: 20rpx;
+}
+
+/* 空状态 */
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 192rpx 80rpx;
+  text-align: center;
+}
+
+.empty-illustration {
+  margin-bottom: 48rpx;
+}
+
+.empty-icon-box {
+  width: 192rpx;
+  height: 192rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(40rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx dashed #e5e5e7;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.05);
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  color: #e5e5e7;
+}
+
+.empty-message {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: -1rpx;
+}
+
+/* 管理小贴士 */
+.tips-container {
+  margin-top: auto;
+  padding: 64rpx;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(40rpx);
+  border-radius: 80rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.tips-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 192rpx;
+  height: 192rpx;
+  background: rgba(74, 144, 226, 0.05);
+  border-radius: 50%;
+  margin-right: -96rpx;
+  margin-top: -96rpx;
+  filter: blur(40rpx);
+}
+
+.tips-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.tips-icon-box {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 165, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tips-icon {
+  font-size: 24rpx;
+  color: #ffa500;
+}
+
+.tips-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24rpx;
+  font-weight: 900;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 6rpx;
+}
+
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.tip-bullet {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24rpx;
+  font-weight: 900;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+}
+
+.blue-bullet {
+  color: #4A90E2;
+}
+
+.red-bullet {
+  color: #f5222d;
+}
+
+.tip-content {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22rpx;
+  color: #999;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* 删除确认弹窗 */
+.delete-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.modal-show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16rpx);
+}
+
+.delete-dialog {
+  position: relative;
+  width: 560rpx;
+  margin: 0 80rpx;
+  background: white;
+  border-radius: 64rpx;
+  padding: 80rpx 64rpx 64rpx 64rpx;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 32rpx 80rpx rgba(0, 0, 0, 0.2);
+}
+
+.modal-show .delete-dialog {
+  transform: scale(1);
+}
+
+.delete-warning-container {
+  margin-bottom: 48rpx;
+}
+
+.delete-warning-icon {
+  font-size: 160rpx;
+}
+
+.delete-dialog-title {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 32rpx;
+}
+
+.delete-dialog-message {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 64rpx;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  gap: 32rpx;
+}
+
+.dialog-btn {
+  flex: 1;
+  padding: 32rpx;
+  border-radius: 32rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.cancel-action {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.cancel-action:active {
+  background: rgba(0, 0, 0, 0.1);
+  transform: scale(0.95);
+}
+
+.confirm-action {
+  background: #f5222d;
+  box-shadow: 0 16rpx 48rpx rgba(245, 34, 45, 0.3);
+}
+
+.confirm-action:active {
+  background: #cf1322;
+  transform: scale(0.95);
+}
+
+.cancel-action .dialog-btn-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.confirm-action .dialog-btn-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28rpx;
+  color: white;
+  font-weight: 600;
+}

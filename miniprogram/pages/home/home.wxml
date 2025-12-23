@@ -1,0 +1,99 @@
+<!--pages/home/home.wxml-->
+<view class="page-container" style="background-color: {{bgColor}};">
+  <!-- 顶部控制栏 -->
+  <view class="top-header">
+    <!-- 积分显示 -->
+    <view class="points-display {{isOutOfPoints ? 'points-warning' : ''}}">
+      <text class="points-icon">🪙</text>
+      <text class="points-text">{{userPoints}} PTS</text>
+    </view>
+
+    <!-- 语言切换器 -->
+    <view class="language-switcher" bindtap="openLanguageSelector">
+      <view class="language-icon">
+        <text class="icon">🌍</text>
+      </view>
+      <text class="language-code">{{currentLang.code}}</text>
+      <text class="chevron-icon">▼</text>
+    </view>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="hero-content">
+    <!-- 相机按钮 -->
+    <view class="camera-section">
+      <view class="camera-container {{isOutOfPoints ? 'camera-disabled' : ''}}">
+        <!-- 发光效果 -->
+        <view class="camera-glow {{isOutOfPoints ? 'glow-disabled' : ''}}"></view>
+        <!-- 渐变边框 -->
+        <view class="camera-border {{isOutOfPoints ? 'border-disabled' : ''}}"></view>
+        
+        <button 
+          class="camera-button {{isOutOfPoints ? 'button-disabled' : ''}}"
+          bindtap="handleCameraClick"
+          disabled="{{isOutOfPoints}}"
+        >
+          <view class="camera-inner">
+            <text class="camera-icon {{isOutOfPoints ? 'icon-disabled' : ''}}">📷</text>
+            <!-- 反光效果 -->
+            <view class="camera-reflection"></view>
+          </view>
+        </button>
+        
+        <!-- 装饰小贴纸 -->
+        <view class="mini-sticker sticker-1">
+          <text class="mini-icon">🔍</text>
+        </view>
+        <view class="mini-sticker sticker-2">
+          <text class="mini-icon">🌐</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 标题和描述 -->
+    <view class="title-section">
+      <text class="app-title">LensVocab</text>
+      <view class="app-description">
+        <text class="desc-text">将现实物品转化为双语贴纸</text>
+        <text class="status-text {{isOutOfPoints ? 'status-warning' : ''}}">
+          {{isOutOfPoints ? '点数不足 5 PTS，无法开启相机' : '点击图标，拍照识词'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="bottom-decoration">
+    <view class="decoration-item item-1">
+      <text class="decoration-icon">🍃</text>
+    </view>
+    <view class="decoration-item item-2">
+      <text class="decoration-icon">☕</text>
+    </view>
+  </view>
+
+  <!-- 语言选择器弹窗 -->
+  <view class="language-modal {{showLanguageModal ? 'modal-show' : 'modal-hide'}}" bindtap="closeLanguageSelector">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">选择语言</text>
+        <view class="modal-close" bindtap="closeLanguageSelector">
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+      <scroll-view class="language-list" scroll-y>
+        <view 
+          wx:for="{{languages}}" 
+          wx:key="code"
+          class="language-item {{currentLang.code === item.code ? 'language-selected' : ''}}"
+          bindtap="selectLanguage"
+          data-language="{{item}}"
+        >
+          <text class="language-name">{{item.name}}</text>
+          <text class="language-code-small">{{item.code}}</text>
+          <text wx:if="{{currentLang.code === item.code}}" class="selected-icon">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

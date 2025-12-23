@@ -1,0 +1,20 @@
+<!--pages/library/library.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">词库管理</text>
+  </view>
+  
+  <view class="library-list">
+    <view class="library-item" wx:for="{{libraries}}" wx:key="id" bindtap="onLibraryTap" data-id="{{item.id}}">
+      <view class="library-info">
+        <text class="library-name">{{item.name}}</text>
+        <text class="library-count">{{item.wordCount}} 个单词</text>
+      </view>
+      <view class="library-arrow">></view>
+    </view>
+    
+    <view class="empty-state" wx:if="{{libraries.length === 0}}">
+      <text>暂无词库</text>
+    </view>
+  </view>
+</view>

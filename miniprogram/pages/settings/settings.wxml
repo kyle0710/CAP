@@ -1,0 +1,25 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">设置</text>
+  </view>
+  
+  <view class="settings-list">
+    <view class="setting-item" wx:for="{{settings}}" wx:key="key">
+      <view class="setting-info">
+        <text class="setting-title">{{item.title}}</text>
+        <text class="setting-value" wx:if="{{item.type === 'nav'}}">{{item.value}}</text>
+      </view>
+      
+      <switch wx:if="{{item.type === 'switch'}}" 
+             checked="{{item.value}}" 
+             bindchange="onSwitchChange" 
+             data-key="{{item.key}}" />
+      
+      <view wx:if="{{item.type === 'nav'}}" 
+            class="setting-arrow" 
+            bindtap="onSettingTap" 
+            data-key="{{item.key}}">></view>
+    </view>
+  </view>
+</view>

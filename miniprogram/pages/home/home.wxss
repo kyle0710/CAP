@@ -1,0 +1,486 @@
+/* pages/home/home.wxss */
+
+.page-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background-color 0.5s ease;
+  /* 使用全局点阵图背景，移除单独的dot-grid */
+}
+
+/* 顶部控制栏 */
+.top-header {
+  position: absolute;
+  top: 40rpx;
+  left: 48rpx;
+  right: 48rpx;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.points-display {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  padding: 16rpx 32rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid white;
+}
+
+.points-display.points-warning {
+  background: rgba(255, 193, 7, 0.9);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.points-icon {
+  font-size: 24rpx;
+}
+
+.points-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+.points-warning .points-text {
+  color: #d32f2f;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: white;
+  padding: 16rpx 32rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.language-switcher:active {
+  transform: scale(0.95);
+}
+
+.language-icon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(74, 144, 226, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.language-icon .icon {
+  font-size: 24rpx;
+  color: #4A90E2;
+}
+
+.language-code {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #333;
+  letter-spacing: 2rpx;
+}
+
+.chevron-icon {
+  font-size: 16rpx;
+  color: #ccc;
+}
+
+/* 主要内容 */
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 96rpx;
+  position: relative;
+  z-index: 10;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.camera-section {
+  position: relative;
+}
+
+.camera-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-glow {
+  position: absolute;
+  top: -48rpx;
+  left: -48rpx;
+  right: -48rpx;
+  bottom: -48rpx;
+  background: rgba(74, 144, 226, 0.05);
+  border-radius: 50%;
+  filter: blur(60rpx);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.camera-container:hover .camera-glow {
+  opacity: 1;
+}
+
+.camera-glow.glow-disabled {
+  background: rgba(255, 0, 0, 0.05);
+}
+
+.camera-border {
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  right: -8rpx;
+  bottom: -8rpx;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #FFD700, #7FFF00, #BA55D3);
+  opacity: 0.2;
+  filter: blur(4rpx);
+  transform: scale(1.1);
+}
+
+.camera-border.border-disabled {
+  background: linear-gradient(45deg, #ff6b6b, #ffa500);
+}
+
+.camera-button {
+  width: 240rpx;
+  height: 240rpx;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 30rpx 70rpx rgba(0, 0, 0, 0.12);
+  border: 12rpx solid white;
+  transition: all 0.3s ease;
+}
+
+.camera-button:active {
+  transform: scale(0.9);
+  box-shadow: inset 0 8rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.camera-button.button-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.camera-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #f8f9fa;
+  border: 1rpx solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.camera-icon {
+  font-size: 80rpx;
+  color: #4A90E2;
+  transition: color 0.3s ease;
+}
+
+.camera-icon.icon-disabled {
+  color: #ccc;
+}
+
+.camera-reflection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+/* 装饰小贴纸 */
+.mini-sticker {
+  position: absolute;
+  background: white;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  border: 4rpx solid white;
+}
+
+.sticker-1 {
+  top: -32rpx;
+  right: -16rpx;
+  width: 64rpx;
+  height: 64rpx;
+  transform: rotate(12deg);
+}
+
+.sticker-2 {
+  bottom: -16rpx;
+  left: -32rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+
+.mini-icon {
+  font-size: 24rpx;
+}
+
+.sticker-1 .mini-icon {
+  color: #4A90E2;
+}
+
+.sticker-2 .mini-icon {
+  color: #ff9500;
+}
+
+/* 标题区域 */
+.title-section {
+  text-align: center;
+  padding: 0 80rpx;
+}
+
+.app-title {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 80rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 24rpx;
+  line-height: 1.2;
+}
+
+.app-description {
+  text-align: center;
+}
+
+.desc-text {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  color: #666;
+  font-weight: 500;
+  font-size: 28rpx;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.status-text {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 22rpx;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4rpx;
+  color: #ccc;
+}
+
+.status-text.status-warning {
+  color: #f44336;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* 底部装饰 */
+.bottom-decoration {
+  position: absolute;
+  bottom: 160rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 64rpx;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.decoration-item {
+  width: 128rpx;
+  height: 128rpx;
+  border: 4rpx dashed #4A90E2;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-1 {
+  transform: rotate(-6deg);
+}
+
+.item-2 {
+  border-color: #ff9500;
+  border-radius: 50%;
+  transform: rotate(12deg);
+}
+
+.decoration-icon {
+  font-size: 40rpx;
+}
+
+/* 语言选择器弹窗 */
+.language-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  transition: all 0.3s ease;
+}
+
+.modal-show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 32rpx;
+  width: 100%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.3);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal-show .modal-content {
+  transform: scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.modal-close:active {
+  transform: scale(0.9);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.close-icon {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.language-list {
+  max-height: 600rpx;
+}
+
+.language-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.language-item:active {
+  background: rgba(74, 144, 226, 0.05);
+}
+
+.language-item:last-child {
+  border-bottom: none;
+}
+
+.language-selected {
+  background: rgba(74, 144, 226, 0.1);
+}
+
+.language-name {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.language-code-small {
+  font-size: 24rpx;
+  color: #999;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.selected-icon {
+  font-size: 32rpx;
+  color: #4A90E2;
+  font-weight: bold;
+}
+
+/* 动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}

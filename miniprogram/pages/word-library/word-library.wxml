@@ -1,0 +1,30 @@
+<!--pages/word-library/word-library.wxml-->
+<view class="container">
+  <view class="header" wx:if="{{library}}">
+    <text class="title">{{library.name}}</text>
+    <text class="description">{{library.description}}</text>
+  </view>
+  
+  <view class="search-bar">
+    <input class="search-input" 
+           placeholder="搜索单词..." 
+           value="{{searchText}}" 
+           bindinput="onSearchInput" />
+  </view>
+  
+  <view class="words-list">
+    <view class="word-item" wx:for="{{words}}" wx:key="id" bindtap="onWordTap" data-id="{{item.id}}">
+      <view class="word-content">
+        <text class="word-text">{{item.word}}</text>
+        <text class="word-translation">{{item.translation}}</text>
+      </view>
+      <view class="word-category">
+        <text class="category-text">{{item.category}}</text>
+      </view>
+    </view>
+    
+    <view class="empty-state" wx:if="{{words.length === 0}}">
+      <text>暂无单词</text>
+    </view>
+  </view>
+</view>

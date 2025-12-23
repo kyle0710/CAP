@@ -1,0 +1,134 @@
+<!--pages/result/result.wxml-->
+<view class="page-container" style="background-color: {{bgColor}};">
+  <!-- 头部导航 -->
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="nav-title">识别结果</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 识别结果卡片 -->
+  <view class="result-card">
+    <!-- 贴纸预览 -->
+    <view class="sticker-preview">
+      <view class="sticker-container">
+        <!-- 贴纸边框装饰 -->
+        <view class="sticker-border"></view>
+        
+        <!-- 主要图片 -->
+        <image 
+          class="sticker-image" 
+          src="{{sticker.imageUrl}}" 
+          mode="aspectFill"
+          bindload="onImageLoad"
+          binderror="onImageError"
+        />
+        
+        <!-- 贴纸信息覆盖层 -->
+        <view class="sticker-overlay">
+          <view class="word-section">
+            <text class="english-word">{{sticker.word}}</text>
+            <text class="chinese-translation">{{sticker.translation}}</text>
+          </view>
+          
+          <!-- 置信度指示器 -->
+          <view class="confidence-indicator">
+            <view class="confidence-bar">
+              <view class="confidence-fill" style="width: {{(sticker.confidence || 0.95) * 100}}%;"></view>
+            </view>
+            <text class="confidence-text">{{Math.round((sticker.confidence || 0.95) * 100)}}% 准确度</text>
+          </view>
+        </view>
+        
+        <!-- 贴纸装饰元素 -->
+        <view class="sticker-decorations">
+          <view class="decoration-corner corner-tl"></view>
+          <view class="decoration-corner corner-tr"></view>
+          <view class="decoration-corner corner-bl"></view>
+          <view class="decoration-corner corner-br"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 详细信息 -->
+    <view class="detail-section">
+      <view class="detail-item">
+        <text class="detail-label">分类</text>
+        <view class="category-tag">
+          <text class="category-text">{{sticker.category}}</text>
+        </view>
+      </view>
+      
+      <view class="detail-item">
+        <text class="detail-label">例句</text>
+        <text class="example-text">{{sticker.example}}</text>
+      </view>
+      
+      <view class="detail-item">
+        <text class="detail-label">识别时间</text>
+        <text class="date-text">{{formatDate(sticker.date)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn secondary" bindtap="adjustSticker">
+      <text class="btn-icon">✏️</text>
+      <text class="btn-text">调整</text>
+    </button>
+    
+    <button class="action-btn primary" bindtap="saveSticker" disabled="{{isSaving}}">
+      <view wx:if="{{!isSaving}}" class="btn-content">
+        <text class="btn-icon">💾</text>
+        <text class="btn-text">保存 (-5 PTS)</text>
+      </view>
+      <view wx:else class="btn-loading">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">保存中...</text>
+      </view>
+    </button>
+  </view>
+
+  <!-- 额外操作 -->
+  <view class="extra-actions">
+    <view class="extra-btn" bindtap="shareResult">
+      <text class="extra-icon">📤</text>
+      <text class="extra-text">分享</text>
+    </view>
+    
+    <view class="extra-btn" bindtap="toggleFavorite">
+      <text class="extra-icon">{{sticker.isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="extra-text">{{sticker.isFavorite ? '已收藏' : '收藏'}}</text>
+    </view>
+    
+    <view class="extra-btn" bindtap="retakePhoto">
+      <text class="extra-icon">📷</text>
+      <text class="extra-text">重拍</text>
+    </view>
+  </view>
+
+  <!-- 积分提示 -->
+  <view class="points-notice">
+    <view class="notice-content">
+      <text class="notice-icon">💡</text>
+      <view class="notice-text">
+        <text class="notice-title">积分说明</text>
+        <text class="notice-desc">保存贴纸需要消耗 5 PTS，当前余额：{{userPoints}} PTS</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成功保存提示 -->
+  <view class="success-overlay {{showSuccess ? 'overlay-show' : 'overlay-hide'}}">
+    <view class="success-content">
+      <view class="success-animation">
+        <text class="success-icon">✅</text>
+      </view>
+      <text class="success-title">保存成功！</text>
+      <text class="success-desc">贴纸已添加到你的收藏中</text>
+    </view>
+  </view>
+</view>

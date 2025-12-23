@@ -1,0 +1,83 @@
+/* pages/assets/assets.wxss */
+.container {
+  padding: 20rpx;
+  /* 使用全局点阵图背景 */
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.assets-list {
+  background-color: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.asset-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.asset-item:last-child {
+  border-bottom: none;
+}
+
+.asset-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 15rpx;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.icon-text {
+  font-size: 40rpx;
+}
+
+.asset-info {
+  flex: 1;
+}
+
+.asset-name {
+  display: block;
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.asset-size {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.asset-status {
+  padding: 15rpx 30rpx;
+  border-radius: 25rpx;
+}
+
+.status-text.downloaded {
+  color: #4caf50;
+  background-color: #e8f5e8;
+}
+
+.status-text.not-downloaded {
+  color: #4A90E2;
+  background-color: #e3f2fd;
+}
+
+.status-text {
+  font-size: 24rpx;
+}

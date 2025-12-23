@@ -1,0 +1,35 @@
+<!--pages/stats/stats.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">学习统计</text>
+  </view>
+  
+  <view class="stats-overview">
+    <view class="stat-item">
+      <text class="stat-number">{{totalWords}}</text>
+      <text class="stat-label">总单词数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{learnedWords}}</text>
+      <text class="stat-label">已学习</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{studyDays}}</text>
+      <text class="stat-label">学习天数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{accuracy}}%</text>
+      <text class="stat-label">正确率</text>
+    </view>
+  </view>
+  
+  <view class="recent-stats">
+    <text class="section-title">最近学习</text>
+    <view class="stats-list">
+      <view class="stats-item" wx:for="{{recentStats}}" wx:key="date">
+        <text class="stats-date">{{item.date}}</text>
+        <text class="stats-words">学习了 {{item.words}} 个单词</text>
+      </view>
+    </view>
+  </view>
+</view>

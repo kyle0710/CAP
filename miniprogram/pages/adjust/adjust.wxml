@@ -1,0 +1,43 @@
+<!--pages/adjust/adjust.wxml-->
+<view class="container">
+  <view class="image-preview">
+    <image src="{{imageUrl}}" mode="aspectFit" class="preview-image" />
+  </view>
+  
+  <view class="controls">
+    <view class="control-item">
+      <text class="control-label">亮度</text>
+      <slider value="{{adjustments.brightness}}" 
+             min="0" max="100" 
+             bindchange="onSliderChange" 
+             data-type="brightness" 
+             class="control-slider" />
+      <text class="control-value">{{adjustments.brightness}}</text>
+    </view>
+    
+    <view class="control-item">
+      <text class="control-label">对比度</text>
+      <slider value="{{adjustments.contrast}}" 
+             min="0" max="100" 
+             bindchange="onSliderChange" 
+             data-type="contrast" 
+             class="control-slider" />
+      <text class="control-value">{{adjustments.contrast}}</text>
+    </view>
+    
+    <view class="control-item">
+      <text class="control-label">饱和度</text>
+      <slider value="{{adjustments.saturation}}" 
+             min="0" max="100" 
+             bindchange="onSliderChange" 
+             data-type="saturation" 
+             class="control-slider" />
+      <text class="control-value">{{adjustments.saturation}}</text>
+    </view>
+  </view>
+  
+  <view class="actions">
+    <button class="reset-btn" bindtap="onReset">重置</button>
+    <button class="confirm-btn" bindtap="onConfirm">确认</button>
+  </view>
+</view>

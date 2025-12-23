@@ -1,0 +1,113 @@
+<!--pages/camera/camera.wxml-->
+<view class="camera-container">
+  <!-- 相机预览 -->
+  <camera 
+    class="camera-preview"
+    device-position="{{cameraPosition}}"
+    flash="{{flashMode}}"
+    binderror="onCameraError"
+    bindstop="onCameraStop"
+    bindinitdone="onCameraReady"
+  >
+    <!-- 顶部控制栏 -->
+    <cover-view class="top-controls">
+      <!-- 返回按钮 -->
+      <cover-view class="control-btn back-btn" bindtap="goBack">
+        <cover-image class="btn-icon" src="/images/icons/arrow-left.png"></cover-image>
+      </cover-view>
+      
+      <!-- 闪光灯控制 -->
+      <cover-view class="control-btn flash-btn" bindtap="toggleFlash">
+        <cover-image 
+          class="btn-icon" 
+          src="/images/icons/flash-{{flashMode}}.png"
+        ></cover-image>
+      </cover-view>
+      
+      <!-- 切换摄像头 -->
+      <cover-view class="control-btn switch-btn" bindtap="switchCamera">
+        <cover-image class="btn-icon" src="/images/icons/camera-switch.png"></cover-image>
+      </cover-view>
+    </cover-view>
+
+    <!-- 语言选择器 -->
+    <cover-view class="language-selector" bindtap="openLanguageSelector">
+      <cover-view class="lang-icon">🌍</cover-view>
+      <cover-view class="lang-code">{{currentLang.code}}</cover-view>
+      <cover-view class="lang-chevron">▼</cover-view>
+    </cover-view>
+
+    <!-- 拍照指引 -->
+    <cover-view class="capture-guide">
+      <cover-view class="guide-text">将物品置于取景框中央</cover-view>
+      <cover-view class="guide-subtext">AI 将自动识别并生成双语贴纸</cover-view>
+    </cover-view>
+
+    <!-- 取景框 -->
+    <cover-view class="viewfinder">
+      <cover-view class="viewfinder-corner corner-tl"></cover-view>
+      <cover-view class="viewfinder-corner corner-tr"></cover-view>
+      <cover-view class="viewfinder-corner corner-bl"></cover-view>
+      <cover-view class="viewfinder-corner corner-br"></cover-view>
+      
+      <!-- 扫描线动画 -->
+      <cover-view class="scan-line {{isScanning ? 'scanning' : ''}}"></cover-view>
+    </cover-view>
+
+    <!-- 底部控制栏 -->
+    <cover-view class="bottom-controls">
+      <!-- 相册按钮 -->
+      <cover-view class="control-btn gallery-btn" bindtap="openGallery">
+        <cover-image class="btn-icon" src="/images/icons/gallery.png"></cover-image>
+      </cover-view>
+      
+      <!-- 拍照按钮 -->
+      <cover-view class="capture-btn-container">
+        <cover-view class="capture-btn {{isCapturing ? 'capturing' : ''}}" bindtap="takePhoto">
+          <cover-view class="capture-inner">
+            <cover-view class="capture-dot"></cover-view>
+          </cover-view>
+        </cover-view>
+      </cover-view>
+      
+      <!-- 设置按钮 -->
+      <cover-view class="control-btn settings-btn" bindtap="openSettings">
+        <cover-image class="btn-icon" src="/images/icons/settings.png"></cover-image>
+      </cover-view>
+    </cover-view>
+  </camera>
+
+  <!-- 语言选择弹窗 -->
+  <view class="language-modal {{showLanguageModal ? 'modal-show' : 'modal-hide'}}" bindtap="closeLanguageSelector">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">选择识别语言</text>
+        <view class="modal-close" bindtap="closeLanguageSelector">
+          <text class="close-icon">✕</text>
+        </view>
+      </view>
+      <scroll-view class="language-list" scroll-y>
+        <view 
+          wx:for="{{languages}}" 
+          wx:key="code"
+          class="language-item {{currentLang.code === item.code ? 'language-selected' : ''}}"
+          bindtap="selectLanguage"
+          data-language="{{item}}"
+        >
+          <text class="language-name">{{item.name}}</text>
+          <text class="language-code-small">{{item.code}}</text>
+          <text wx:if="{{currentLang.code === item.code}}" class="selected-icon">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view class="loading-overlay {{isProcessing ? 'loading-show' : 'loading-hide'}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">AI 正在识别中...</text>
+      <text class="loading-subtext">请稍候，这可能需要几秒钟</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,149 @@
+<!--pages/category-management/category-management.wxml-->
+<view class="page-container">
+  <!-- 装饰性点阵背景 -->
+  <view class="dot-grid"></view>
+
+  <!-- 顶部导航 -->
+  <view class="nav-section">
+    <view class="nav-header">
+      <view class="nav-title-group">
+        <text class="main-title">分类整理</text>
+        <text class="sub-title">Category Architect</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类列表容器 -->
+  <scroll-view class="categories-scroll" scroll-y>
+    <view class="categories-content">
+      <!-- 分类统计标题 -->
+      <view class="section-header">
+        <text class="section-title">当前分类库 ({{categories.length}})</text>
+        <view class="section-divider"></view>
+      </view>
+
+      <!-- 分类卡片列表 -->
+      <view class="categories-list">
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          class="category-card {{item.isEditing ? 'editing-mode' : ''}}"
+          style="animation-delay: {{index * 0.05}}s"
+          bindtap="onCategoryTap"
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+        >
+          <!-- 分类图标 -->
+          <view class="category-icon-container">
+            <view class="category-icon">
+              <text class="icon-symbol">📁</text>
+            </view>
+          </view>
+
+          <!-- 分类信息区域 -->
+          <view class="category-info-section">
+            <!-- 编辑模式 -->
+            <view wx:if="{{item.isEditing}}" class="edit-container">
+              <input 
+                class="edit-input-field"
+                value="{{item.name}}"
+                bindinput="onNameInput"
+                bindconfirm="onSaveEdit"
+                bindblur="onSaveEdit"
+                data-id="{{item.id}}"
+                data-index="{{index}}"
+                focus="{{item.isEditing}}"
+                placeholder="输入分类名称"
+              />
+              <view class="input-hint">
+                <text class="hint-text">Enter</text>
+              </view>
+            </view>
+            
+            <!-- 显示模式 -->
+            <view wx:else class="display-container">
+              <text class="category-name-text">{{item.name}}</text>
+              <view class="category-meta">
+                <text class="sticker-count">{{item.count}} 张贴纸</text>
+                <view class="meta-dot"></view>
+                <text class="create-time">创建于本月</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 操作按钮组 -->
+          <view class="action-buttons">
+            <!-- 编辑状态下的保存按钮 -->
+            <view wx:if="{{item.isEditing}}" class="save-button" catchtap="onSaveEdit" data-id="{{item.id}}" data-index="{{index}}">
+              <text class="save-icon">✓</text>
+            </view>
+            
+            <!-- 正常状态下的编辑和删除按钮 -->
+            <view wx:else class="normal-buttons">
+              <view class="action-btn edit-action" catchtap="onEditCategory" data-id="{{item.id}}" data-index="{{index}}">
+                <text class="action-icon">✏️</text>
+              </view>
+              <view class="action-btn delete-action" catchtap="onDeleteCategory" data-id="{{item.id}}" data-index="{{index}}">
+                <text class="action-icon">🗑️</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{categories.length === 0}}" class="empty-state-container">
+        <view class="empty-illustration">
+          <view class="empty-icon-box">
+            <text class="empty-icon">📋</text>
+          </view>
+        </view>
+        <text class="empty-message">空空如也，快去拍摄你的第一张贴纸吧</text>
+      </view>
+
+      <!-- 管理小贴士 -->
+      <view class="tips-container">
+        <view class="tips-header">
+          <view class="tips-icon-box">
+            <text class="tips-icon">💡</text>
+          </view>
+          <text class="tips-title">管理小贴士</text>
+        </view>
+        
+        <view class="tips-list">
+          <view class="tip-item">
+            <text class="tip-bullet blue-bullet">•</text>
+            <text class="tip-content">修改分类名称将同步更新您所有贴纸册中的标签。</text>
+          </view>
+          <view class="tip-item">
+            <text class="tip-bullet red-bullet">•</text>
+            <text class="tip-content">删除操作具有破坏性，请在确认备份后执行。</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 删除确认弹窗 -->
+  <view class="delete-modal {{showDeleteModal ? 'modal-show' : 'modal-hide'}}" bindtap="closeDeleteModal">
+    <view class="modal-backdrop"></view>
+    <view class="delete-dialog" catchtap="stopPropagation">
+      <view class="delete-warning-container">
+        <text class="delete-warning-icon">⚠️</text>
+      </view>
+      <text class="delete-dialog-title">确定删除分类？</text>
+      <text class="delete-dialog-message">
+        您将永久删除分类 "{{categoryToDelete.name}}" 及其包含的 {{categoryToDelete.count}} 张贴纸。此操作无法撤销。
+      </text>
+      
+      <view class="delete-dialog-actions">
+        <view class="dialog-btn cancel-action" bindtap="closeDeleteModal">
+          <text class="dialog-btn-text">取消</text>
+        </view>
+        <view class="dialog-btn confirm-action" bindtap="onConfirmDelete">
+          <text class="dialog-btn-text">确认删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

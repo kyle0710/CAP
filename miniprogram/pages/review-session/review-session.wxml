@@ -1,0 +1,31 @@
+<!--pages/review-session/review-session.wxml-->
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress" style="width: {{(currentIndex + 1) / words.length * 100}}%"></view>
+  </view>
+  
+  <view class="word-card" wx:if="{{words[currentIndex]}}">
+    <image src="{{words[currentIndex].image}}" class="word-image" />
+    <text class="word-text">{{words[currentIndex].word}}</text>
+    
+    <view class="answer-section" wx:if="{{showAnswer}}">
+      <text class="translation">{{words[currentIndex].translation}}</text>
+    </view>
+  </view>
+  
+  <view class="actions">
+    <button wx:if="{{!showAnswer}}" class="show-answer-btn" bindtap="onShowAnswer">
+      显示答案
+    </button>
+    
+    <view wx:if="{{showAnswer}}" class="answer-actions">
+      <button class="wrong-btn" bindtap="onWrong">错误</button>
+      <button class="correct-btn" bindtap="onCorrect">正确</button>
+    </view>
+  </view>
+  
+  <view class="score-info">
+    <text>进度: {{currentIndex + 1}}/{{words.length}}</text>
+    <text>得分: {{score}}</text>
+  </view>
+</view>

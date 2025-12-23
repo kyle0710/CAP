@@ -1,0 +1,206 @@
+/* pages/font-demo/font-demo.wxss */
+
+.page-container {
+  min-height: 100vh;
+  /* 使用全局点阵图背景 */
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 40rpx;
+  background: white;
+  border-bottom: 1rpx solid #e5e5e7;
+}
+
+.back-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: #007aff;
+}
+
+.page-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+/* 介绍区域 */
+.intro-section {
+  padding: 60rpx 40rpx;
+  text-align: center;
+  background: white;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin-bottom: 20rpx;
+  line-height: 1.3;
+}
+
+.intro-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* 示例容器 */
+.examples-container {
+  height: calc(100vh - 400rpx);
+  padding: 0 40rpx;
+}
+
+.example-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.example-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.font-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #007aff;
+  letter-spacing: 0.5px;
+}
+
+.font-type {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20rpx;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.example-text {
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  border-left: 6rpx solid #007aff;
+}
+
+.demo-text {
+  display: block;
+  color: #333;
+}
+
+.example-desc {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 不同类型的文本样式 */
+.heading-style .demo-text {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.content-style .demo-text {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 32rpx;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.word-style .demo-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+}
+
+.translation-style .demo-text {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 30rpx;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.ui-style .demo-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32rpx;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.stats-style .demo-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 48rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.example-style .demo-text {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 28rpx;
+  line-height: 1.7;
+  font-style: italic;
+  color: #555;
+}
+
+/* 特点说明 */
+.features-section {
+  padding: 40rpx;
+  background: white;
+  margin-top: 20rpx;
+}
+
+.feature-item {
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+}
+
+.feature-item:last-child {
+  margin-bottom: 0;
+}
+
+.feature-title {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+  letter-spacing: 0.3px;
+}
+
+.feature-desc {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}

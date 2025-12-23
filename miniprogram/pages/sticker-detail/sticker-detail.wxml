@@ -1,0 +1,167 @@
+<!--pages/sticker-detail/sticker-detail.wxml-->
+<view class="page-container" style="background-color: {{bgColor}};">
+  <!-- 装饰性点阵背景 -->
+  <view class="dot-grid"></view>
+
+  <!-- 顶部导航栏 -->
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-icon">‹</text>
+    </view>
+    <view class="nav-actions">
+      <view class="nav-action {{sticker.isFavorite ? 'favorite-active' : ''}}" bindtap="toggleFavorite">
+        <text class="nav-icon favorite-icon">{{sticker.isFavorite ? '♥' : '♡'}}</text>
+      </view>
+      <view class="nav-action" bindtap="showDeleteModal">
+        <text class="nav-icon">🗑</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区 - 使用scroll-view -->
+  <scroll-view class="main-content" scroll-y="true" enhanced="true" show-scrollbar="false">
+    <!-- 贴纸展示区 -->
+    <view class="sticker-section">
+      <view class="sticker-display {{animationClass}}">
+        <!-- 分类标签 -->
+        <view class="category-badge">
+          <text class="category-text">{{sticker.category || '文具'}}</text>
+        </view>
+
+        <!-- 贴纸主体 -->
+        <view class="sticker-frame">
+          <image 
+            src="{{sticker.image}}" 
+            class="sticker-image"
+            mode="aspectFill"
+            lazy-load="true"
+          />
+          <view class="sticker-reflection"></view>
+        </view>
+        
+        <view class="sticker-shadow"></view>
+      </view>
+    </view>
+
+    <!-- 单词信息区 -->
+    <view class="word-section">
+      <view class="word-main">
+        <text class="word-english">{{sticker.word || 'NOTEBOOK'}}</text>
+        <view class="audio-btn" bindtap="playAudio">
+          <text class="audio-icon {{audioPlaying ? 'playing' : ''}}">🔊</text>
+        </view>
+      </view>
+      <text class="word-chinese">{{sticker.translation || '笔记本'}}</text>
+    </view>
+
+    <!-- 引言区 -->
+    <view class="quote-section" wx:if="{{sticker.example}}">
+      <view class="quote-container">
+        <text class="quote-mark">"</text>
+        <text class="quote-text">{{sticker.example || 'Write down your ideas in the notebook.'}}</text>
+        <view class="quote-meta">
+          <text class="capture-date">{{sticker.captureDate || 'OCT 23, 2023'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="bottom-safe-area"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 - 固定定位 -->
+  <view class="bottom-bar">
+    <view class="action-grid">
+      <button class="action-btn" bindtap="shareSticker" hover-class="btn-hover">
+        <view class="action-icon-wrapper">
+          <text class="action-icon">📤</text>
+        </view>
+        <text class="action-label">分享海报</text>
+      </button>
+      
+      <button class="action-btn" bindtap="exportSticker" hover-class="btn-hover">
+        <view class="action-icon-wrapper">
+          <text class="action-icon">💾</text>
+        </view>
+        <text class="action-label">本地导出</text>
+      </button>
+      
+      <button class="action-btn" bindtap="editSticker" hover-class="btn-hover">
+        <view class="action-icon-wrapper">
+          <text class="action-icon">✏️</text>
+        </view>
+        <text class="action-label">内容编辑</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 分享模态框 -->
+  <view class="modal-overlay {{shareModalVisible ? 'show' : 'hide'}}" bindtap="closeShareModal">
+    <view class="share-modal" catchtap="preventClose">
+      <view class="modal-header">
+        <text class="modal-title">分享海报</text>
+        <view class="close-btn" bindtap="closeShareModal">
+          <text class="close-icon">×</text>
+        </view>
+      </view>
+
+      <!-- 海报预览 -->
+      <view class="poster-preview">
+        <view class="poster-frame">
+          <view class="poster-content">
+            <!-- 海报头部 -->
+            <view class="poster-header">
+              <text class="poster-brand">LensVocab</text>
+              <text class="poster-date">{{sticker.captureDate}}</text>
+            </view>
+
+            <!-- 贴纸区域 -->
+            <view class="poster-sticker">
+              <image src="{{sticker.image}}" class="poster-image" />
+              <view class="poster-category">{{sticker.category}}</view>
+            </view>
+
+            <!-- 文字区域 -->
+            <view class="poster-text">
+              <text class="poster-word">{{sticker.word}}</text>
+              <text class="poster-translation">{{sticker.translation}}</text>
+              <text class="poster-example">{{sticker.example}}</text>
+            </view>
+
+            <!-- 二维码 -->
+            <view class="poster-qr">
+              <view class="qr-code"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="modal-actions">
+        <button class="modal-btn secondary" bindtap="closeShareModal">取消</button>
+        <button class="modal-btn primary" bindtap="savePoster">保存到相册</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除确认模态框 -->
+  <view class="modal-overlay {{deleteModalVisible ? 'show' : 'hide'}}" bindtap="closeDeleteModal">
+    <view class="delete-modal" catchtap="preventClose">
+      <view class="delete-icon">
+        <text class="warning-text">⚠️</text>
+      </view>
+      <text class="delete-title">确定删除这张贴纸吗？</text>
+      <text class="delete-desc">删除后将无法恢复</text>
+      
+      <view class="modal-actions">
+        <button class="modal-btn secondary" bindtap="closeDeleteModal">取消</button>
+        <button class="modal-btn danger" bindtap="confirmDelete">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Toast 提示 -->
+  <view class="toast {{toastVisible ? 'toast-show' : 'toast-hide'}}">
+    <text class="toast-text">{{toastMessage}}</text>
+  </view>
+</view>
